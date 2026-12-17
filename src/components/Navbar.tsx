@@ -25,13 +25,13 @@ const estadosEnlace =
 const estadosFila = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:transition-none";
 
 function LogoDivision({ logo, chico }: { logo?: string; chico?: boolean }) {
-  const caja = chico ? "h-9 w-12" : "h-[2.625rem] w-[3.75rem]";
+  const caja = chico ? "h-12 w-16" : "h-16 w-[5.25rem]";
   return (
-    <span className={`grid ${caja} shrink-0 place-items-center rounded-[3px] border border-tinta/10 bg-white p-1`}>
+    <span className={`flex ${caja} shrink-0 items-center justify-center rounded-[3px] border border-tinta/10 bg-white p-1`}>
       {logo ? (
-        <Image src={logo} alt="" width={120} height={84} className="h-auto max-h-full w-auto max-w-full object-contain" />
+        <Image src={logo} alt="" width={120} height={84} className="h-full w-full object-contain" />
       ) : (
-        <Landmark size={chico ? 16 : 19} strokeWidth={1.7} className="text-dorado-600" />
+        <Landmark size={chico ? 20 : 26} strokeWidth={1.7} className="text-dorado-600" />
       )}
     </span>
   );
@@ -249,7 +249,7 @@ export function Navbar() {
                       href={`/${d.slug}`}
                       onClick={() => setPanelAbierto(false)}
                       aria-current={esActual ? "page" : undefined}
-                      className={`flex items-center gap-4 p-4 px-3 transition-colors duration-150 hover:bg-crema active:bg-crema/70 focus-visible:outline-dorado-600 ${estadosFila} ${
+                      className={`flex h-full items-center gap-3 px-3 py-4 transition-colors duration-150 hover:bg-crema active:bg-crema/70 focus-visible:outline-dorado-600 ${estadosFila} ${
                         esActual ? "bg-crema" : ""
                       }`}
                     >

@@ -202,38 +202,44 @@ export default function Home() {
         </section>
 
         {/* =================== POR QUÉ COMALBA =================== */}
-        <section id="empresa" className="bg-white px-6 pb-16 pt-12 sm:px-10 sm:pb-24 sm:pt-16 lg:pb-32 lg:pt-20">
-          <div className="mx-auto max-w-7xl">
-            <Reveal className="max-w-3xl">
+        <section id="empresa" className="bg-white px-6 pb-10 pt-10 sm:px-10 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
+          {/* En computadora (lg) todo vive en una sola cuadrícula: título y texto a la izquierda, cifras a la
+              derecha, la foto completa a todo lo ancho y debajo los principios en tres columnas.
+              Los "lg:contents" quitan los contenedores intermedios, que solo se usan en celular y tableta. */}
+          <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-x-10">
+            <Reveal className="max-w-3xl lg:col-span-6">
               <p className="eyebrow text-dorado-600">La empresa</p>
-              <h2 className="mt-3 font-display text-titulo font-semibold text-marino-900 sm:mt-5">Por qué COMALBA</h2>            </Reveal>
+              <h2 className="mt-3 font-display text-titulo font-semibold text-marino-900 sm:mt-5">Por qué COMALBA</h2>
+            </Reveal>
 
-            <dl className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-6">
+            {/* Celular: una franja compacta. Tableta: tres tarjetas. Computadora: columnas con línea divisoria */}
+            <dl className="mt-5 grid grid-cols-[3fr_4fr_5fr] gap-3 border-y border-marino-950/10 py-4 sm:mt-12 sm:grid-cols-3 sm:gap-6 sm:border-0 sm:py-0 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:grid-cols-[3fr_4fr_5fr] lg:gap-0 lg:self-end">
               {cifrasEmpresa.map((c) => (
-                <div key={c.etiqueta} className="flex flex-col rounded-xl bg-marfil p-6">
-                  <dt className="text-sm text-piedra">{c.etiqueta}</dt>
-                  <dd className="order-first font-display text-4xl font-semibold text-marino-900">{c.valor}</dd>
+                <div key={c.etiqueta} className="flex flex-col sm:rounded-xl sm:bg-marfil sm:p-4 lg:rounded-none lg:border-l lg:border-marino-950/15 lg:bg-transparent lg:py-1 lg:pl-5 lg:pr-3">
+                  <dt className="mt-0.5 text-xs leading-4 text-piedra sm:mt-0 sm:text-sm lg:mt-1">{c.etiqueta}</dt>
+                  <dd className="order-first font-display text-base font-semibold text-marino-900 min-[360px]:text-lg sm:text-xl md:text-2xl lg:text-3xl">{c.valor}</dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-10 grid items-center gap-10 sm:mt-12 lg:grid-cols-2 lg:gap-20">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
-                <Image src="/images/cuernavaca.jpg" alt="Residencia con alberca en Cuernavaca, Morelos" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <div className="mt-5 grid gap-5 sm:mt-12 sm:gap-10 lg:contents">
+              {/* Celular y tableta: encuadre en las tres personas. Computadora: la foto completa (2659 × 984) */}
+              <div className="relative aspect-video overflow-hidden rounded-lg ring-1 ring-marino-950/10 lg:col-span-12 lg:row-start-3 lg:mt-12 lg:aspect-[2659/984]">
+                <Image src="/images/equipo-comalba.jpg" alt="Tres personas del equipo sonriendo durante una reunión en la oficina" fill sizes="(min-width: 1024px) 1280px, 150vw" className="object-cover object-[62%_50%]" />
               </div>
 
-              <div>
-                <Reveal>
+              <div className="lg:contents">
+                <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-5">
                   <p className="text-cuerpo-lg text-piedra">
                     Grupo Comalba integra servicios inmobiliarios, diseño y soluciones para acompañar a personas y empresas desde la búsqueda de un espacio hasta hacerlo suyo.
                   </p>
                 </Reveal>
 
-                <div className="mt-6 divide-y divide-marino-950/10 border-y border-marino-950/10 sm:mt-10">
+                <div className="mt-4 divide-y divide-marino-950/10 border-t border-marino-950/10 sm:mt-10 sm:border-b lg:col-span-12 lg:row-start-4 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-x-10 lg:divide-y-0 lg:border-0">
                   {principios.map((p, i) => (
-                    <Reveal key={p.titulo} delay={i * 100} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6 sm:py-6">
-                      <p className="font-display text-xl font-semibold text-marino-900 sm:text-2xl">{p.titulo}</p>
-                      <p className="text-cuerpo text-piedra">{p.texto}</p>
+                    <Reveal key={p.titulo} delay={i * 100} className="grid gap-0.5 py-3 sm:grid-cols-[180px_1fr] sm:gap-6 sm:py-6 lg:block lg:border-t-2 lg:border-dorado-500 lg:pb-0 lg:pt-5">
+                      <p className="font-display text-base font-semibold text-marino-900 sm:text-xl lg:text-2xl">{p.titulo}</p>
+                      <p className="text-sm leading-6 text-piedra sm:text-cuerpo lg:mt-2">{p.texto}</p>
                     </Reveal>
                   ))}
                 </div>
