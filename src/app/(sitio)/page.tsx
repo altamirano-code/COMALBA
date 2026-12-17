@@ -58,11 +58,7 @@ export default function Home() {
           <HeroSlideshow />
 
           <div className="mx-auto w-full max-w-5xl px-6 pb-24 pt-28 text-center sm:px-10 sm:pb-32 sm:pt-36">
-            <p className="eyebrow fade-up justify-center text-arena-300 [animation-delay:.1s] after:h-px after:w-6 after:bg-current after:opacity-70 after:content-[''] sm:after:w-10">
-              Grupo Comalba · Más de 10 años
-            </p>
-
-            <h1 aria-label="Creamos espacios para vivir el futuro." className="titulo-efecto mt-5 text-balance sm:mt-7 font-display text-portada font-semibold uppercase">
+            <h1 aria-label="Creamos espacios para vivir en el futuro." className="titulo-efecto text-balance font-display text-portada font-semibold uppercase">
               {/* lg:whitespace-nowrap: en escritorio va en un renglón (≈650 px en Poppins). Sin esto, la fuente de
                   respaldo (más ancha) lo partía en dos mientras cargaba Poppins y el inicio saltaba al llegar. */}
               <span aria-hidden="true" className="block lg:whitespace-nowrap">
@@ -75,7 +71,7 @@ export default function Home() {
                 ))}
               </span>
               <span aria-hidden="true" className="mt-2 block text-[0.42em] font-light tracking-[0.08em] text-arena-200">
-                {["para", "vivir", "el", "futuro."].map((p, i) => (
+                {["para", "vivir", "en", "el", "futuro."].map((p, i) => (
                   <Fragment key={p}>
                   <span className="palabra brillo">
                     <span style={{ "--i": i + 2 } as CSSProperties}>{p}</span>
