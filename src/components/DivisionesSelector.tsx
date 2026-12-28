@@ -8,14 +8,14 @@ import { Landmark, Phone } from "lucide-react";
 import { divisiones, formatearTelefono } from "@/lib/site";
 
 /* Cada necesidad lleva a la división que la resuelve (algunas divisiones atienden más de una).
-   "foto" es el fondo de la tarjeta y "posicion" su encuadre (por defecto 50% 40%); "alejada" muestra la foto completa arriba, sin recortar sus lados; IMMOR, Financiamiento y ALBANDRA usan fotos provisionales hasta tener unas propias (el camión, por ejemplo). */
+   "foto" es el fondo de la tarjeta y "posicion" su encuadre (por defecto 50% 40%); "alejada" muestra la foto completa arriba, sin recortar sus lados; Financiamiento y ALBANDRA usan fotos provisionales hasta tener unas propias. */
 const NECESIDADES = [
   { texto: "Buscas un inmueble en venta, o solo requieres asesoría", slug: "albavera", href: "/albavera", foto: "/images/residencia.jpg", detalle: "Busca entre las propiedades en venta o pide opciones a un asesor." },
   { texto: "Distintas opciones en arrendamiento (desde un departamento, hasta una nave industrial)", slug: "civ-rentas", href: "/civ-rentas#anual", foto: "/images/depa2.jpg", detalle: "Rentas anuales para comercio, industria y vivienda." },
   { texto: "Rentar una casa para vacacionar", slug: "civ-rentas", href: "/civ-rentas#vacacional", foto: "/images/depa3.jpg", posicion: "65% 30%", detalle: "Casas y departamentos por noche, fin de semana o temporada." },
   { texto: "¿El banco no te presta?, ¿te gustaría comprar cualquier inmueble con financiamiento?", slug: "financiamiento", href: "/financiamiento", foto: "/images/depa4.jpg", detalle: "Hasta 10 años de plazo, tasa preferencial de 4% anual." },
   { texto: "Una cocina integral o un clóset a la medida", slug: "aqmen", href: "/aqmen", foto: "/images/AQMEN2.jpg", detalle: "Elige la distribución en un plano y agenda tu visita de medición." },
-  { texto: "¿Necesitas mudarte, o solo trasladar artículos a otro lado?", slug: "immor", href: "/immor", foto: "/images/IMMOR2.jpg", alejada: true, detalle: "Cotiza tu mudanza o flete en tres pasos." },
+  { texto: "¿Necesitas mudarte, o solo trasladar artículos a otro lado?", slug: "immor", href: "/immor", foto: "/images/immor-camion.jpg", posicion: "60% 50%", alejada: true, detalle: "Cotiza tu mudanza o flete en tres pasos." },
   { texto: "Mantenimiento y proyección", slug: "asesoria-proyectos", href: "/asesoria-proyectos", foto: "/images/IMMOR3.jpg", detalle: "Asesoría jurídica, gestoría, mantenimiento y proyectos." },
 ];
 

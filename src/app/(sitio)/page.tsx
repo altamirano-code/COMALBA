@@ -1,9 +1,7 @@
-import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, Search, ShieldCheck, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
-import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { FeaturedProperties } from "@/components/FeaturedProperties";
 import { SellForm } from "@/components/SellForm";
 import { FormularioContacto } from "@/components/FormularioContacto";
@@ -54,71 +52,32 @@ export default function Home() {
 
       <main>
         {/* =================== INICIO =================== */}
-        <section id="inicio" className="relative isolate flex min-h-[100svh] items-center overflow-hidden text-white">
-          <HeroSlideshow />
+        {/* Portada: la casa de COMALBA a pantalla completa, con los dos botones abajo. La palabra COMALBA y el letrero vienen en la imagen. */}
+        <section id="inicio" className="relative isolate overflow-hidden bg-marino-950 pt-[4.5rem] text-white md:flex md:min-h-[100svh] md:items-end md:justify-center md:pt-0">
+          <h1 className="sr-only">Creamos espacios para vivir en el futuro.</h1>
 
-          <div className="mx-auto w-full max-w-5xl px-6 pb-24 pt-28 text-center sm:px-10 sm:pb-32 sm:pt-36">
-            <h1 aria-label="Creamos espacios para vivir en el futuro." className="titulo-efecto text-balance font-display text-portada font-semibold uppercase">
-              {/* lg:whitespace-nowrap: en escritorio va en un renglón (≈650 px en Poppins). Sin esto, la fuente de
-                  respaldo (más ancha) lo partía en dos mientras cargaba Poppins y el inicio saltaba al llegar. */}
-              <span aria-hidden="true" className="block lg:whitespace-nowrap">
-                {["Creamos", "espacios"].map((p, i) => (
-                  <Fragment key={p}>
-                  <span className="palabra">
-                    <span style={{ "--i": i } as CSSProperties}>{p}</span>
-                  </span>{" "}
-                  </Fragment>
-                ))}
-              </span>
-              <span aria-hidden="true" className="mt-2 block text-[0.42em] font-light tracking-[0.08em] text-arena-200">
-                {["para", "vivir", "en", "el", "futuro."].map((p, i) => (
-                  <Fragment key={p}>
-                  <span className="palabra brillo">
-                    <span style={{ "--i": i + 2 } as CSSProperties}>{p}</span>
-                  </span>{" "}
-                  </Fragment>
-                ))}
-              </span>
-            </h1>
-
-            <p className="fade-up mx-auto mt-5 max-w-2xl sm:mt-8 text-base leading-relaxed text-white/85 [animation-delay:.4s] sm:text-lg">
-              Un ecosistema inmobiliario que reúne experiencia, diseño y servicio para acompañarte en cada etapa de tu próximo proyecto.
-            </p>
-
-            <div className="fade-up mt-7 flex flex-wrap justify-center gap-2.5 [animation-delay:.55s] sm:mt-10 sm:flex-nowrap sm:gap-3">
-              <Link
-                href="#divisiones"
-                className="boton boton-dorado flex-1 whitespace-nowrap sm:flex-none sm:px-8"
-              >
-                Nuestros servicios
-              </Link>
-              <Link
-                href="#empresa"
-                className="boton boton-contorno flex-1 whitespace-nowrap backdrop-blur-md sm:flex-none sm:px-8"
-              >
-                Conoce el grupo
-              </Link>
-            </div>
-
-            <div className="fade-up mx-auto mt-8 flex max-w-md items-center justify-center gap-5 border-t border-white/20 pt-5 [animation-delay:.7s] sm:mt-14 sm:gap-12 sm:pt-7">
-              <div className="flex items-center gap-3 text-left">
-                <span className="font-display text-4xl font-semibold leading-none text-arena-200 sm:text-5xl">10+</span>
-                <span className="text-xs leading-5 text-white/70">años construyendo<br />confianza</span>
-              </div>
-              <span className="h-10 w-px bg-white/20" />
-              <div className="flex items-center gap-3 text-left">
-                <span className="font-display text-4xl font-semibold leading-none text-arena-200 sm:text-5xl">6</span>
-                <span className="text-xs leading-5 text-white/70">servicios<br />especializados</span>
-              </div>
-            </div>
+          {/* Imagen a pantalla completa */}
+          <div className="relative aspect-video w-full md:absolute md:inset-0 md:aspect-auto">
+            <Image
+              src="/images/portada-comalba.jpg"
+              alt="Casa moderna iluminada al anochecer con la palabra COMALBA y el letrero de Grupo Comalba"
+              fill
+              priority
+              sizes="100vw"
+              quality={90}
+              className="object-cover md:object-[70%_40%]"
+            />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-marino-950/60 to-transparent md:block" />
           </div>
 
-          {/* Indicador para bajar */}
-          <a href="#propiedades" aria-label="Bajar a propiedades" className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 md:block">
-            <span className="flex h-11 w-7 justify-center rounded-full border-2 border-white/50 pt-2">
-              <span className="scroll-dot h-2 w-1 rounded-full bg-white" />
-            </span>
-          </a>
+          <div className="fade-up relative flex gap-2.5 px-6 pb-8 pt-4 [animation-delay:.4s] sm:px-10 md:gap-3 md:p-0 md:pb-10">
+            <Link href="#divisiones" className="boton boton-dorado flex-1 whitespace-nowrap md:flex-none md:px-9">
+              Nuestros servicios
+            </Link>
+            <Link href="#empresa" className="boton boton-contorno flex-1 whitespace-nowrap bg-marino-950/35 backdrop-blur-md md:flex-none md:px-9">
+              Conoce el grupo
+            </Link>
+          </div>
         </section>
 
         {/* =================== PROPIEDADES =================== */}
