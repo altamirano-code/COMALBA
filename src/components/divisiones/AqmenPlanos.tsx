@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { MarcaDivision } from "@/components/divisiones/MarcaDivision";
@@ -73,24 +74,53 @@ export function AqmenPlanos({ division }: { division: Division }) {
   const mensaje = `Hola AQMEN, me interesa ${datos.singular === "cocina" ? "una cocina" : "un clóset"} con distribución ${elegida.nombre.toLowerCase()} de aproximadamente ${metros} metros lineales. ¿Pueden visitarme para medir?`;
 
   return (
-    <section className="bg-marfil px-6 pb-12 pt-28 sm:px-10 sm:pb-16 sm:pt-36 lg:pb-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col justify-between gap-4 sm:gap-8 md:flex-row md:items-end">
-          <div className="min-w-0 md:flex-1">
-            <MarcaDivision division={division} className="h-16 w-36 ring-1 sm:h-20 sm:w-44 ring-marino-950/10" />
-            <h1 className="fade-up mt-5 max-w-5xl sm:mt-8 text-balance font-display text-4xl font-semibold leading-[1.12] text-marino-900 sm:text-6xl lg:text-[4rem]">
+    <section className="bg-marfil pb-12 sm:pb-16 lg:pb-24">
+      {/* Portada: la cocina a todo lo ancho y el texto en un panel azul translúcido.
+          En celular la foto va en una franja arriba y el panel se monta sobre su orilla inferior. */}
+      <div className="relative isolate bg-marino-950 px-6 pb-36 pt-[calc(4.5rem+52vw)] text-white sm:px-10 sm:pb-44 sm:pt-[calc(5.25rem+52vw)] lg:pb-48 lg:pt-[calc(5.25rem+5rem)]">
+        <div className="absolute inset-x-0 top-[4.5rem] -z-20 h-[62vw] sm:top-[5.25rem] lg:inset-0 lg:h-auto">
+          <Image
+            src="/images/aqmen-portada.jpg"
+            alt="Cocina con isla de granito, repisas flotantes y alacenas en grafito"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_60%] lg:object-[50%_65%]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 top-[calc(4.5rem+48vw)] -z-10 border-t border-white/15 bg-marino-950/75 backdrop-blur-md sm:top-[calc(5.25rem+48vw)] lg:inset-y-0 lg:left-0 lg:right-auto lg:w-[calc(50%-2rem)] lg:border-r lg:border-t-0"
+        />
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-[34rem] lg:max-w-[38rem]">
+            <MarcaDivision division={division} className="h-16 w-36 sm:h-20 sm:w-44" />
+            <h1 className="fade-up mt-5 text-balance font-display text-4xl font-semibold leading-[1.1] sm:mt-8 sm:text-6xl lg:text-[4rem]">
               Cocinas y clósets hechos a la medida de tu casa.
             </h1>
+            <p className="mt-4 max-w-[32rem] text-cuerpo-lg text-white/85 sm:mt-6 lg:text-[1.375rem] lg:leading-relaxed">
+              Elige la forma de tu espacio en el plano. Con eso preparamos la visita de medición y tu propuesta de diseño.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+              <a href="#distribucion" className="boton boton-dorado min-h-[52px] px-6 text-base">
+                Diseñar mi distribución
+              </a>
+              <a href="#proyectos" className="boton boton-contorno min-h-[52px] px-6 text-base">
+                Ver proyectos
+              </a>
+            </div>
           </div>
-          <p className="max-w-sm text-cuerpo-lg text-piedra md:shrink-0">
-            Elige la forma de tu espacio en el plano. Con eso preparamos la visita de medición y tu propuesta de diseño.
-          </p>
         </div>
+      </div>
 
-        <div className="mt-7 grid grid-cols-1 overflow-hidden rounded-3xl sm:mt-12 bg-white ring-1 ring-marino-950/10 lg:grid-cols-[1.15fr_1fr]">
+      <div className="relative z-10 -mt-24 px-4 sm:-mt-28 sm:px-10 lg:-mt-32">
+      <div className="mx-auto max-w-7xl">
+        <div id="distribucion" className="grid scroll-mt-28 grid-cols-1 overflow-hidden rounded-3xl bg-white shadow-[0_30px_60px_-30px_rgb(11_19_34/0.45)] ring-1 ring-marino-950/10 lg:grid-cols-[1.15fr_1fr]">
           {/* Plano grande */}
           <div className="relative border-b border-marino-950/10 p-4 text-marino-900 sm:p-10 lg:border-b-0 lg:border-r">
-            <div className="mx-auto aspect-[6/5] max-w-[15rem] sm:max-w-xl">
+            <h2 className="font-display text-xl font-semibold sm:text-2xl">Diseña tu distribución</h2>
+            <p className="mt-1 text-[0.9375rem] text-piedra">Elige la forma y los metros; lo afinamos en la visita.</p>
+            <div className="mx-auto mt-4 aspect-[6/5] max-w-[15rem] sm:mt-6 sm:max-w-xl">
               <Plano muebles={elegida.muebles} grande />
             </div>
             <p className="mt-3 text-center text-sm text-piedra sm:mt-4">
@@ -164,6 +194,7 @@ export function AqmenPlanos({ division }: { division: Division }) {
             </a>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

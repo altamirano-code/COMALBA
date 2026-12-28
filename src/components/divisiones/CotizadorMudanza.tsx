@@ -1,17 +1,26 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
-import { Armchair, Boxes, Building2, ChevronLeft, ChevronRight, Home, Package, Route, Sofa, Truck } from "lucide-react";
+import { Armchair, Boxes, Building2, ChevronLeft, ChevronRight, Home, Package, Phone, Route, Sofa, Truck } from "lucide-react";
 import { MarcaDivision } from "@/components/divisiones/MarcaDivision";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
-import { whatsappUrl, type Division } from "@/lib/site";
+import { formatearTelefono, whatsappUrl, type Division } from "@/lib/site";
 import { registrarLead } from "@/lib/solicitudes";
 
 const SERVICIOS = [
   { id: "Mudanza local", texto: "Dentro de Cuernavaca y zona metropolitana", Icono: Truck },
   { id: "Mudanza foránea", texto: "A otra ciudad o estado", Icono: Route },
   { id: "Flete", texto: "Pocas piezas o mercancía", Icono: Package },
-  { id: "Embalaje", texto: "Emplayamos y cargaremos por ti", Icono: Boxes },
+  { id: "Embalaje", texto: "Emplayamos y cargamos por ti", Icono: Boxes },
+];
+
+/* Franja "Cómo trabajamos": qué pasa después de cotizar */
+const PROCESO = [
+  { titulo: "Cotizas aquí", texto: "Eliges el servicio, cuánto vamos a mover y la ruta." },
+  { titulo: "Te respondemos por WhatsApp", texto: "Con precio y disponibilidad para la fecha que buscas." },
+  { titulo: "Embalamos y cargamos", texto: "Si lo pides, emplayamos y protegemos tus muebles antes de subirlos." },
+  { titulo: "Llegamos a tu destino", texto: "Salimos desde Cuernavaca y descargamos en tu nuevo lugar." },
 ];
 
 const TAMANOS = [
@@ -21,7 +30,11 @@ const TAMANOS = [
   { id: "Oficina o local", texto: "Mobiliario y archivo", Icono: Building2 },
 ];
 
-const hoy = () => new Date().toISOString().slice(0, 10);
+// Fecha de hoy en hora local (toISOString usa hora universal y en la noche ya marca el día siguiente)
+const hoy = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 /* Cotizador en tres pasos: qué, cuánto y de dónde a dónde. Termina en WhatsApp con todo listo. */
 export function CotizadorMudanza({ division }: { division: Division }) {
@@ -61,38 +74,44 @@ export function CotizadorMudanza({ division }: { division: Division }) {
   };
 
   const opcion = (activo: boolean) =>
-    `flex items-center gap-3 rounded-2xl border p-3 text-left sm:gap-4 sm:p-5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dorado-500 ${
+    `flex items-center gap-3 rounded-2xl border p-3 text-left transition sm:gap-4 sm:p-5 lg:min-h-[6.5rem] lg:p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dorado-500 ${
       activo ? "border-marino-900 bg-marino-900 text-white" : "border-marino-950/15 bg-white text-marino-900 hover:border-marino-900"
     }`;
 
   return (
-    <section className="relative overflow-hidden bg-marino-950 px-6 pb-12 pt-28 text-white sm:px-10 sm:pb-16 sm:pt-36 lg:pb-24">
-      {/* Trazo de carretera de fondo */}
-      <svg aria-hidden="true" viewBox="0 0 800 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 w-full text-white/[0.06]">
-        <path d="M-20 380C180 360 220 220 400 220S620 60 820 40" fill="none" stroke="currentColor" strokeWidth="46" />
-        <path d="M-20 380C180 360 220 220 400 220S620 60 820 40" fill="none" stroke="#d3bd91" strokeOpacity=".35" strokeWidth="2" strokeDasharray="18 16" />
-      </svg>
+    <>
+    <section className="relative isolate overflow-hidden bg-marino-950 px-6 pb-12 pt-[calc(4.5rem+58vw)] text-white sm:px-10 sm:pb-16 sm:pt-[calc(5.25rem+50vw)] lg:flex lg:min-h-[min(100svh,64rem)] lg:items-center lg:pb-20 lg:pt-[calc(5.25rem+4rem)]">
+      {/* Fondo: la sala de la tarjeta de IMMOR. En celular va como franja arriba y se funde con el azul;
+          en escritorio cubre toda la portada con un velo azul del lado del texto. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-[4.5rem] -z-10 h-[64vw] sm:top-[5.25rem] sm:h-[56vw] lg:inset-0 lg:h-auto">
+        <Image src="/images/IMMOR2.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[40%_60%] lg:object-[40%_40%]" />
+        <span className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-marino-950)_0%,rgb(11_19_34/0.25)_55%,rgb(11_19_34/0.15)_100%)] lg:bg-[linear-gradient(90deg,rgb(11_19_34/0.95)_0%,rgb(11_19_34/0.85)_30%,rgb(11_19_34/0.2)_55%,rgb(11_19_34/0.3)_100%),linear-gradient(0deg,rgb(11_19_34/0.85)_0%,transparent_30%)]" />
+      </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-8 sm:gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-        <div className="lg:pt-6">
+      <div className="relative mx-auto grid w-full max-w-7xl gap-8 sm:gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
+        <div>
           <MarcaDivision division={division} className="h-[4.5rem] w-28 sm:h-28 sm:w-44" />
           <h1 className="fade-up mt-5 text-balance sm:mt-8 font-display text-4xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
             Cotiza tu mudanza en tres pasos.
           </h1>
-          <p className="mt-4 max-w-md text-cuerpo-lg sm:mt-6 text-white/75">
+          <p className="mt-4 max-w-md text-cuerpo-lg text-white/85 sm:mt-6">
             Salimos desde Cuernavaca, Morelos. Dinos qué llevamos y a dónde, y te respondemos con precio y disponibilidad por WhatsApp.
           </p>
-          <ul className="mt-6 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 sm:mt-10 sm:gap-y-4 text-sm text-white/80">
-            {["Mudanzas locales y foráneas", "Fletes desde una pieza", "Embalaje y carga", "Casas, departamentos y oficinas"].map((t) => (
-              <li key={t} className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-arena-300" />
-                {t}
-              </li>
-            ))}
-          </ul>
+          {/* Para quien prefiere hablar antes de llenar el cotizador */}
+          {division.telefono && (
+            <div className="mt-8 flex max-w-md flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-6 sm:mt-10">
+              <span className="text-sm text-white/70">¿Prefieres hablar con alguien?</span>
+              <a
+                href={`tel:+52${division.telefono}`}
+                className="inline-flex items-center gap-2 font-semibold text-white transition hover:text-arena-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dorado-500"
+              >
+                <Phone size={17} className="text-arena-300" /> {formatearTelefono(division.telefono)}
+              </a>
+            </div>
+          )}
         </div>
 
-        <form onSubmit={enviar} className="flex flex-col self-center rounded-3xl bg-marfil p-4 text-marino-900 shadow-2xl shadow-black/40 sm:p-8">
+        <form onSubmit={enviar} className="flex flex-col rounded-3xl bg-marfil p-4 text-marino-900 shadow-2xl shadow-black/40 sm:p-8 lg:p-10">
           {/* Progreso: es un proceso de verdad, por eso va numerado */}
           <ol className="grid grid-cols-3 gap-2">
             {pasos.map((p, i) => {
@@ -117,7 +136,7 @@ export function CotizadorMudanza({ division }: { division: Division }) {
           </ol>
 
           {/* Alto fijo para que el formulario no cambie de tamaño entre pasos; el paso se centra en ese espacio */}
-          <div className="mt-5 flex min-h-[16rem] flex-1 flex-col justify-center sm:mt-6 sm:min-h-[17.5rem]">
+          <div className="mt-5 flex min-h-[16rem] flex-1 flex-col justify-center sm:mt-6 sm:min-h-[17.5rem] lg:mt-8 lg:min-h-[20rem]">
             {paso === 0 && (
               <fieldset>
                 <legend className="font-display text-2xl font-semibold sm:text-3xl">¿Qué necesitas?</legend>
@@ -136,7 +155,7 @@ export function CotizadorMudanza({ division }: { division: Division }) {
                       <Icono size={26} strokeWidth={1.5} className="shrink-0" />
                       <span>
                         <span className="block font-bold">{id}</span>
-                        <span className={`block text-xs ${servicio === id ? "text-white/70" : "text-piedra"}`}>{texto}</span>
+                        <span className={`mt-0.5 block text-[0.8125rem] leading-snug sm:text-sm ${servicio === id ? "text-white/75" : "text-piedra"}`}>{texto}</span>
                       </span>
                     </button>
                   ))}
@@ -162,7 +181,7 @@ export function CotizadorMudanza({ division }: { division: Division }) {
                       <Icono size={26} strokeWidth={1.5} className="shrink-0" />
                       <span>
                         <span className="block font-bold">{id}</span>
-                        <span className={`block text-xs ${tamano === id ? "text-white/70" : "text-piedra"}`}>{texto}</span>
+                        <span className={`mt-0.5 block text-[0.8125rem] leading-snug sm:text-sm ${tamano === id ? "text-white/75" : "text-piedra"}`}>{texto}</span>
                       </span>
                     </button>
                   ))}
@@ -221,30 +240,52 @@ export function CotizadorMudanza({ division }: { division: Division }) {
               <WhatsAppIcon className="size-[18px]" /> Recibir mi cotización
             </button>
           ) : (
-            <div className="shrink-0">
-              <p className="mt-5 text-center text-sm text-piedra sm:mt-4">Elige una opción para continuar.</p>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-5">
-                <button
-                  type="button"
-                  onClick={() => setPaso((p) => p - 1)}
-                  disabled={paso === 0}
-                  className="boton boton-secundario"
-                >
+            /* Sin opción elegida no se muestra un botón apagado: se dice qué hacer. Al elegir aparece "Continuar". */
+            <div className="mt-5 flex min-h-12 shrink-0 items-center gap-3 sm:mt-8">
+              {paso > 0 && (
+                <button type="button" onClick={() => setPaso((p) => p - 1)} className="boton boton-secundario flex-1">
                   <ChevronLeft size={17} /> Anterior
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setPaso((p) => p + 1)}
-                  disabled={paso === 0 ? !servicio : !tamano}
-                  className="boton boton-principal"
-                >
+              )}
+              {(paso === 0 ? servicio : tamano) ? (
+                <button type="button" onClick={() => setPaso((p) => p + 1)} className="boton boton-principal flex-1">
                   Continuar <ChevronRight size={17} />
                 </button>
-              </div>
+              ) : (
+                <p className="flex-1 text-center text-sm font-semibold text-piedra">
+                  {paso === 0 ? "Toca una opción para empezar." : "Toca una opción para seguir."}
+                </p>
+              )}
             </div>
           )}
         </form>
       </div>
     </section>
+
+    {/* Cómo trabajamos: separa el cotizador del formulario de contacto y cuenta qué sigue después de cotizar */}
+    <section aria-labelledby="proceso-immor" className="bg-white px-6 py-12 text-marino-900 sm:px-10 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl">
+        <h2 id="proceso-immor" className="font-display text-3xl font-semibold sm:text-4xl">
+          Cómo trabajamos
+        </h2>
+        <ol className="mt-6 grid grid-cols-2 border-t-2 border-marino-900 sm:mt-8 lg:grid-cols-4">
+          {PROCESO.map(({ titulo, texto }, i) => (
+            <li
+              key={titulo}
+              className={`border-b border-marino-950/10 py-5 pr-3 sm:py-6 lg:border-b-0 lg:pr-6 ${i % 2 === 1 ? "border-l pl-3 sm:pl-6" : ""} ${
+                i > 0 ? "lg:border-l lg:pl-6" : ""
+              }`}
+            >
+              <span aria-hidden="true" className="font-display text-3xl font-semibold text-dorado-600 sm:text-4xl">
+                {i + 1}
+              </span>
+              <h3 className="mt-2 font-display text-lg font-semibold leading-snug sm:mt-3 sm:text-[1.375rem]">{titulo}</h3>
+              <p className="mt-1.5 text-sm text-piedra sm:text-[0.9375rem]">{texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    </>
   );
 }

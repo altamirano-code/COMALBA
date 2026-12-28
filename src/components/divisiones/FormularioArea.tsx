@@ -91,13 +91,39 @@ const AREAS: Record<string, ConfigArea> = {
 
 const MAX_COMENTARIO = 100;
 
-const campo =
-  "mt-2 w-full rounded-lg border border-white/15 bg-white/[0.07] px-4 py-3 text-[0.9375rem] text-white placeholder:text-white/40 outline-none transition focus:border-arena-300 focus:bg-white/[0.11] focus:ring-4 focus:ring-arena-300/15 [color-scheme:dark]";
-const flecha =
-  "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10";
-const etiqueta = "block text-[0.8125rem] font-semibold text-white/85";
+/* Dos tonos: oscuro (el cierre azul de casi todas las divisiones) y claro (tarjeta blanca sobre marfil) */
+const TONOS = {
+  oscuro: {
+    caja: "border-white/15 bg-marino-950/40 shadow-black/20",
+    campo:
+      "border-white/15 bg-white/[0.07] text-white placeholder:text-white/40 focus:border-arena-300 focus:bg-white/[0.11] focus:ring-arena-300/15 [color-scheme:dark]",
+    flecha: "bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')]",
+    etiqueta: "text-white/85",
+    tenue: "text-white/45",
+    aviso: "text-white/70",
+    pie: "text-white/50",
+    check: "accent-arena-300",
+    boton: "boton-dorado",
+  },
+  claro: {
+    caja: "border-marino-950/10 bg-white shadow-marino-950/10",
+    campo:
+      "border-marino-950/15 bg-marfil/60 text-marino-900 placeholder:text-piedra/70 focus:border-dorado-500 focus:bg-white focus:ring-dorado-500/15",
+    flecha: "bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101b2d%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')]",
+    etiqueta: "text-marino-900",
+    tenue: "text-piedra",
+    aviso: "text-piedra",
+    pie: "text-piedra",
+    check: "accent-marino-900",
+    boton: "boton-principal",
+  },
+};
 
-export function FormularioArea({ division }: { division: Division }) {
+export function FormularioArea({ division, tono = "oscuro" }: { division: Division; tono?: keyof typeof TONOS }) {
+  const t = TONOS[tono];
+  const campo = `mt-2 w-full rounded-lg border px-4 py-3 text-[0.9375rem] outline-none transition focus:ring-4 ${t.campo}`;
+  const flecha = `appearance-none ${t.flecha} bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10`;
+  const etiqueta = `block text-[0.8125rem] font-semibold ${t.etiqueta}`;
   const [comentario, setComentario] = useState("");
   const [enviado, setEnviado] = useState(false);
   const config = AREAS[division.slug];
@@ -140,7 +166,7 @@ export function FormularioArea({ division }: { division: Division }) {
   }
 
   return (
-    <form onSubmit={enviar} className="relative rounded-xl border border-white/15 bg-marino-950/40 p-5 shadow-2xl shadow-black/20 sm:p-8">
+    <form onSubmit={enviar} className={`relative rounded-xl border p-5 shadow-2xl sm:p-8 ${t.caja}`}>
       <label aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         Sitio web
         <input name="sitio_web" tabIndex={-1} autoComplete="off" />
@@ -186,9 +212,9 @@ export function FormularioArea({ division }: { division: Division }) {
       <label className={`${etiqueta} mt-4 sm:mt-5`}>
         <span className="flex justify-between gap-3">
           <span>
-            Comentario <span className="font-normal text-white/45">(opcional)</span>
+            Comentario <span className={`font-normal ${t.tenue}`}>(opcional)</span>
           </span>
-          <span className="font-normal text-white/45" aria-live="polite">
+          <span className={`font-normal ${t.tenue}`} aria-live="polite">
             {comentario.length}/{MAX_COMENTARIO}
           </span>
         </span>
@@ -203,19 +229,19 @@ export function FormularioArea({ division }: { division: Division }) {
         />
       </label>
 
-      <label className="mt-4 flex items-start gap-3 text-[0.8125rem] sm:mt-5 leading-5 text-white/70">
-        <input type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-arena-300" />
+      <label className={`mt-4 flex items-start gap-3 text-[0.8125rem] leading-5 sm:mt-5 ${t.aviso}`}>
+        <input type="checkbox" required className={`mt-0.5 size-4 shrink-0 ${t.check}`} />
         Acepto que Grupo Comalba me contacte para dar seguimiento a mi solicitud.
       </label>
 
       <button
         type="submit"
-        className="boton boton-dorado mt-5 w-full sm:mt-6"
+        className={`boton ${t.boton} mt-5 w-full sm:mt-6`}
       >
         <Send size={17} /> Enviar solicitud
       </button>
 
-      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-white/50" aria-live="polite">
+      <p className={`mt-4 flex items-center justify-center gap-2 text-center text-xs ${t.pie}`} aria-live="polite">
         <ShieldCheck size={14} />
         {enviado ? "¡Listo! Recibimos tu solicitud y se abrió WhatsApp." : "También se abrirá WhatsApp. Tus datos solo se usan para contactarte."}
       </p>

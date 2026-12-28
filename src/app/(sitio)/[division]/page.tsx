@@ -117,7 +117,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ divis
       <Navbar />
       <main>
         <Contenido division={info} />
-        <CierreDivision division={info} {...cierre[division]} />
+        <CierreDivision division={info} {...cierre[division]} tono={division === "immor" ? "claro" : "oscuro"} />
       </main>
       <Footer />
       <WhatsAppButton telefono={info.telefono} mensaje={`Hola, me interesa conocer más sobre ${info.nombre}.`} nombre={info.nombre} />

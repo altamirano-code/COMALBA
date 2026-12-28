@@ -148,19 +148,19 @@ export default function Home() {
         </section>
 
         {/* =================== DIVISIONES =================== */}
-        <section id="divisiones" className="bg-white px-6 py-16 sm:px-10 sm:py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl">
-            <Reveal className="grid gap-3 sm:gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-14">
-              <h2 className="font-display text-titulo font-semibold text-marino-900">¿Qué necesitas hoy?</h2>
-              <p className="text-cuerpo-lg text-piedra">
-                Grupo Comalba reúne seis negocios especializados. Elige lo que buscas y te mostramos cuál de ellos te atiende.
-              </p>
-            </Reveal>
-
-            <Reveal className="mt-8 sm:mt-14">
-              <DivisionesSelector />
-            </Reveal>
-          </div>
+        <section id="divisiones" className="bg-crema px-6 py-16 sm:px-10 sm:py-24 lg:pb-28 lg:pt-32">
+          <Reveal className="mx-auto max-w-7xl">
+            <DivisionesSelector
+              encabezado={
+                <>
+                  <h2 className="font-display text-titulo font-semibold text-marino-900">¿Qué necesitas hoy?</h2>
+                  <p className="mt-3 max-w-[38rem] text-[1.0625rem] leading-relaxed text-piedra sm:mt-5 lg:text-[1.375rem]">
+                    Grupo Comalba reúne seis negocios especializados. Elige lo que buscas y te mostramos cuál de ellos te atiende.
+                  </p>
+                </>
+              }
+            />
+          </Reveal>
         </section>
 
         {/* =================== VENTA =================== */}
