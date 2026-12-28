@@ -59,7 +59,7 @@ export default function Home() {
           {/* Imagen a pantalla completa */}
           <div className="relative aspect-video w-full md:absolute md:inset-0 md:aspect-auto">
             <Image
-              src="/images/portada-comalba.jpg"
+              src="/images/fondo_nologo.png"
               alt="Casa moderna iluminada al anochecer con la palabra COMALBA y el letrero de Grupo Comalba"
               fill
               priority
