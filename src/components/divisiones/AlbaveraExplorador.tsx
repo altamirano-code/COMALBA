@@ -102,10 +102,11 @@ export function AlbaveraExplorador({ division }: { division: Division }) {
     <>
       {/* Portada: la búsqueda es lo primero */}
       <section className="relative isolate overflow-hidden text-white">
-        <Image src="/images/hero-departamentos.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-marino-950/70" />
+        {/* Foto sin filtro; solo una sombra suave abajo, detrás del buscador */}
+        <Image src="/images/propuesta.jpg" alt="" fill priority sizes="100vw" quality={90} className="-z-20 object-cover object-[50%_45%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-marino-950/35 to-transparent to-60%" />
 
-        <div className="mx-auto flex max-w-6xl flex-col justify-end px-6 pb-10 pt-28 sm:min-h-[72svh] sm:px-10 sm:pb-14 sm:pt-36 lg:pb-20">
+        <div className="mx-auto flex max-w-6xl flex-col justify-end px-6 pb-10 pt-28 sm:min-h-[100svh] sm:justify-center sm:px-10 sm:pb-10 sm:pt-[calc(5.25rem+2.5rem)]">
           <MarcaDivision division={division} className="h-[4.5rem] w-32 shadow-xl shadow-black/30 sm:h-28 sm:w-48" />
           <h1 className="fade-up mt-5 max-w-3xl sm:mt-8 text-balance font-display text-4xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
             Casas, departamentos y terrenos en venta en Morelos.

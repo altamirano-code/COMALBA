@@ -36,12 +36,15 @@ export function TarjetaPropiedad({ p, className = "" }: { p: Publicacion; classN
           <img src={p.fotos[0]} alt={p.titulo} loading="lazy" className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-        <span className="absolute left-4 top-4 rounded-md bg-marino-900/90 px-3.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
-          {p.operacion}
-        </span>
-        <span className="absolute right-4 top-4 rounded-md bg-white/85 px-3.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-marino-900 backdrop-blur">
-          {p.categoria}
-        </span>
+        {/* Las dos etiquetas van en una fila con separación fija: en celular son más chicas y nunca se enciman */}
+        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4">
+          <span className="rounded-md bg-marino-900/90 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-white backdrop-blur sm:px-3.5 sm:py-1.5 sm:text-[0.6875rem] sm:tracking-[0.14em]">
+            {p.operacion}
+          </span>
+          <span className="rounded-md bg-white/85 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-marino-900 backdrop-blur sm:px-3.5 sm:py-1.5 sm:text-[0.6875rem] sm:tracking-[0.14em]">
+            {p.categoria}
+          </span>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">

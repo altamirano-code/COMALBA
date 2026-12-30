@@ -121,8 +121,8 @@ const TONOS = {
 
 export function FormularioArea({ division, tono = "oscuro" }: { division: Division; tono?: keyof typeof TONOS }) {
   const t = TONOS[tono];
-  const campo = `mt-2 w-full rounded-lg border px-4 py-3 text-[0.9375rem] outline-none transition focus:ring-4 ${t.campo}`;
-  const flecha = `appearance-none ${t.flecha} bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10`;
+  const campo = `mt-1.5 w-full min-w-0 rounded-lg border px-3 py-2.5 text-[0.9375rem] sm:mt-2 sm:px-4 sm:py-3 outline-none transition focus:ring-4 ${t.campo}`;
+  const flecha = `appearance-none ${t.flecha} bg-[length:16px] bg-[right_0.75rem_center] bg-no-repeat pr-9 sm:bg-[right_1rem_center] sm:pr-10`;
   const etiqueta = `block text-[0.8125rem] font-semibold ${t.etiqueta}`;
   const [comentario, setComentario] = useState("");
   const [enviado, setEnviado] = useState(false);
@@ -166,27 +166,28 @@ export function FormularioArea({ division, tono = "oscuro" }: { division: Divisi
   }
 
   return (
-    <form onSubmit={enviar} className={`relative rounded-xl border p-5 shadow-2xl sm:p-8 ${t.caja}`}>
+    <form onSubmit={enviar} className={`relative rounded-xl border p-4 shadow-2xl sm:p-8 ${t.caja}`}>
       <label aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         Sitio web
         <input name="sitio_web" tabIndex={-1} autoComplete="off" />
       </label>
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-        <label className={etiqueta}>
+      {/* Dos columnas también en celular; ahí items-end alinea los campos aunque una etiqueta ocupe dos renglones */}
+      <div className="grid grid-cols-2 items-end gap-3 sm:items-stretch sm:gap-5">
+        <label className={`${etiqueta} min-w-0`}>
           Nombre completo *
           <input name="nombre" required autoComplete="name" className={campo} placeholder="Tu nombre" />
         </label>
-        <label className={etiqueta}>
+        <label className={`${etiqueta} min-w-0`}>
           Teléfono *
           <input name="telefono" required type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+ ()-]{10,}" className={campo} placeholder="777 123 4567" />
         </label>
-        <label className={`${etiqueta} sm:col-span-2`}>
+        <label className={`${etiqueta} col-span-2`}>
           Correo electrónico *
           <input name="correo" required type="email" autoComplete="email" className={campo} placeholder="tucorreo@ejemplo.com" />
         </label>
 
         {config.campos.map((c) => (
-          <label key={c.nombre} className={etiqueta}>
+          <label key={c.nombre} className={`${etiqueta} min-w-0`}>
             {c.etiqueta}
             {c.tipo === "opciones" ? (
               <select name={c.nombre} defaultValue="" className={`${campo} ${flecha}`}>
@@ -203,13 +204,13 @@ export function FormularioArea({ division, tono = "oscuro" }: { division: Divisi
           </label>
         ))}
 
-        <label className={etiqueta}>
+        <label className={`${etiqueta} min-w-0 ${config.campos.length % 2 === 0 ? "col-span-2 sm:col-span-1" : ""}`}>
           {config.presupuesto.etiqueta}
           <input name="presupuesto" inputMode="numeric" className={campo} placeholder={config.presupuesto.placeholder} />
         </label>
       </div>
 
-      <label className={`${etiqueta} mt-4 sm:mt-5`}>
+      <label className={`${etiqueta} mt-3 sm:mt-5`}>
         <span className="flex justify-between gap-3">
           <span>
             Comentario <span className={`font-normal ${t.tenue}`}>(opcional)</span>
@@ -229,19 +230,19 @@ export function FormularioArea({ division, tono = "oscuro" }: { division: Divisi
         />
       </label>
 
-      <label className={`mt-4 flex items-start gap-3 text-[0.8125rem] leading-5 sm:mt-5 ${t.aviso}`}>
+      <label className={`mt-3 flex items-start gap-3 text-[0.8125rem] leading-5 sm:mt-5 ${t.aviso}`}>
         <input type="checkbox" required className={`mt-0.5 size-4 shrink-0 ${t.check}`} />
         Acepto que Grupo Comalba me contacte para dar seguimiento a mi solicitud.
       </label>
 
       <button
         type="submit"
-        className={`boton ${t.boton} mt-5 w-full sm:mt-6`}
+        className={`boton ${t.boton} mt-4 w-full sm:mt-6`}
       >
         <Send size={17} /> Enviar solicitud
       </button>
 
-      <p className={`mt-4 flex items-center justify-center gap-2 text-center text-xs ${t.pie}`} aria-live="polite">
+      <p className={`mt-3 flex items-center justify-center gap-2 text-center text-xs sm:mt-4 ${t.pie}`} aria-live="polite">
         <ShieldCheck size={14} />
         {enviado ? "¡Listo! Recibimos tu solicitud y se abrió WhatsApp." : "También se abrirá WhatsApp. Tus datos solo se usan para contactarte."}
       </p>

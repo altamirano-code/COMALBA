@@ -693,9 +693,11 @@ function ItemMenu({
 }
 
 function EnlaceSitio({ href, texto }: { href: string; texto: string }) {
+  // Se abre en otra pestaña: ?sinIntro=1 evita que la intro de entrada vuelva a salir
+  const [ruta, ancla = ""] = href.split("#");
   return (
     <a
-      href={href}
+      href={`${ruta}?sinIntro=1${ancla && `#${ancla}`}`}
       target="_blank"
       rel="noreferrer"
       className="hidden h-11 items-center gap-2.5 rounded-xl border border-marino-950/10 px-4 text-sm font-semibold text-marino-900 transition hover:border-marino-900 md:inline-flex"

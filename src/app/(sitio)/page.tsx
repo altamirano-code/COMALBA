@@ -52,31 +52,35 @@ export default function Home() {
 
       <main>
         {/* =================== INICIO =================== */}
-        {/* Portada: la casa de COMALBA a pantalla completa, con los dos botones abajo. La palabra COMALBA y el letrero vienen en la imagen. */}
+        {/* Portada. En escritorio, la casa a pantalla completa con los dos botones abajo. En celular, la foto crece hasta donde
+            caben completas las letras COMALBA (vienen en la imagen), se funde con el azul y debajo van la frase y los botones. */}
         <section id="inicio" className="relative isolate overflow-hidden bg-marino-950 pt-[4.5rem] text-white md:flex md:min-h-[100svh] md:items-end md:justify-center md:pt-0">
-          <h1 className="sr-only">Creamos espacios para vivir en el futuro.</h1>
-
-          {/* Imagen a pantalla completa */}
-          <div className="relative aspect-video w-full md:absolute md:inset-0 md:aspect-auto">
+          <div className="relative h-[87vw] w-full md:absolute md:inset-0 md:h-auto">
             <Image
               src="/images/fondo_nologo.png"
-              alt="Casa moderna iluminada al anochecer con la palabra COMALBA y el letrero de Grupo Comalba"
+              alt="Casa moderna iluminada al anochecer con la palabra COMALBA"
               fill
               priority
-              sizes="100vw"
+              sizes="(min-width: 768px) 100vw, 160vw"
               quality={90}
-              className="object-cover md:object-[70%_40%]"
+              className="object-cover object-[47%_50%] md:object-[70%_40%]"
             />
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 -bottom-px bg-gradient-to-b from-transparent from-60% to-marino-950 to-95% md:hidden" />
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-marino-950/60 to-transparent md:block" />
           </div>
 
-          <div className="fade-up relative flex gap-2.5 px-6 pb-8 pt-4 [animation-delay:.4s] sm:px-10 md:gap-3 md:p-0 md:pb-10">
-            <Link href="#divisiones" className="boton boton-dorado flex-1 whitespace-nowrap md:flex-none md:px-9">
-              Nuestros servicios
-            </Link>
-            <Link href="#empresa" className="boton boton-contorno flex-1 whitespace-nowrap bg-marino-950/35 backdrop-blur-md md:flex-none md:px-9">
-              Conoce el grupo
-            </Link>
+          <div className="relative px-6 pb-10 sm:px-10 md:contents">
+            <h1 className="font-display text-[2.125rem] font-semibold leading-[1.08] md:sr-only">Creamos espacios para vivir en el futuro.</h1>
+            <p className="mt-3 text-cuerpo-lg text-white/80 md:hidden">Construcción, propiedades, mudanzas y financiamiento en Morelos.</p>
+
+            <div className="fade-up relative mt-6 flex flex-col gap-2.5 [animation-delay:.4s] md:mt-0 md:flex-row md:gap-3 md:pb-10">
+              <Link href="#divisiones" className="boton boton-dorado whitespace-nowrap md:px-9">
+                Nuestros servicios
+              </Link>
+              <Link href="#empresa" className="boton boton-contorno whitespace-nowrap bg-marino-950/35 backdrop-blur-md md:px-9">
+                Conoce el grupo
+              </Link>
+            </div>
           </div>
         </section>
 

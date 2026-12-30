@@ -83,7 +83,7 @@ export function RentasCiv({ division }: { division: Division }) {
         <div
           role="tablist"
           aria-label="Tipo de renta"
-          className="grid grid-rows-[minmax(40rem,auto)_9.5rem] sm:grid-rows-[minmax(44rem,auto)_11rem] lg:h-[calc(100svh-5.25rem)] lg:max-h-[56rem] lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:grid-rows-1"
+          className="grid grid-rows-[minmax(40rem,auto)_9.5rem] sm:grid-rows-[minmax(44rem,auto)_11rem] lg:h-[calc(100svh-5.25rem)] lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:grid-rows-1"
         >
           {(
             [
@@ -197,8 +197,37 @@ function PanelAnual({ division }: { division: Division }) {
     <div className="grid items-start gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <h2 className="max-w-[30rem] font-display text-3xl font-semibold leading-tight text-marino-900 sm:text-[2.75rem]">¿Para qué necesitas el espacio?</h2>
-        {/* Índice de usos: los tres se leen completos; el elegido lleva su número en dorado y una línea dorada */}
-        <div className="mt-6 border-t-2 border-marino-900 sm:mt-9">
+        {/* Celular: los tres usos en un selector de una fila; debajo, los espacios y la descripción del elegido */}
+        <div className="sm:hidden">
+          <div className="mt-5 grid grid-cols-3 rounded-full bg-white p-1 ring-1 ring-marino-950/10">
+            {SEGMENTOS.map(({ id }) => {
+              const activo = segmento === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={activo}
+                  onClick={() => {
+                    setSegmento(id);
+                    setEspacio("");
+                  }}
+                  className={`h-11 rounded-full text-[0.9375rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marino-900 ${
+                    activo ? "bg-marino-900 text-white" : "text-marino-900"
+                  }`}
+                >
+                  {id}
+                </button>
+              );
+            })}
+          </div>
+          <div aria-live="polite" className="mt-4 border-l-[3px] border-dorado-500 py-0.5 pl-4">
+            <p className="text-sm font-bold text-marino-700">{actual.espacios.join(", ")}</p>
+            <p className="mt-2 text-cuerpo text-piedra">{actual.texto}</p>
+          </div>
+        </div>
+
+        {/* Tableta y computadora. Índice de usos: los tres se leen completos; el elegido lleva su número en dorado y una línea dorada */}
+        <div className="mt-6 hidden border-t-2 border-marino-900 sm:mt-9 sm:block">
           {SEGMENTOS.map(({ id, espacios, texto }, i) => {
             const activo = segmento === id;
             return (
@@ -224,20 +253,20 @@ function PanelAnual({ division }: { division: Division }) {
         </div>
       </div>
 
-      <form onSubmit={enviar} className="h-fit rounded-3xl bg-white p-5 ring-1 ring-marino-950/10 sm:p-9">
-        <p className="font-display text-2xl font-semibold text-marino-900 sm:text-3xl">Renta anual de {segmento.toLowerCase()}</p>
-        <p className="mt-2 text-sm leading-6 text-piedra">Contratos por 12 meses o más, con revisión jurídica de cada documento.</p>
+      <form onSubmit={enviar} className="h-fit rounded-3xl bg-white p-4 ring-1 ring-marino-950/10 sm:p-9">
+        <p className="font-display text-xl font-semibold text-marino-900 sm:text-3xl">Renta anual de {segmento.toLowerCase()}</p>
+        <p className="mt-1.5 text-sm leading-6 text-piedra sm:mt-2">Contratos por 12 meses o más, con revisión jurídica de cada documento.</p>
 
-        <fieldset className="mt-5 sm:mt-7">
+        <fieldset className="mt-4 sm:mt-7">
           <legend className="text-sm font-semibold text-marino-900">Tipo de espacio</legend>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-2 flex flex-wrap gap-1.5 sm:mt-3 sm:gap-2">
             {actual.espacios.map((e) => (
               <button
                 key={e}
                 type="button"
                 aria-pressed={espacio === e}
                 onClick={() => setEspacio(espacio === e ? "" : e)}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition sm:px-4 sm:py-2 ${
                   espacio === e ? "border-marino-900 bg-marino-900 text-white" : "border-marino-950/15 text-marino-900 hover:border-marino-900"
                 }`}
               >
@@ -247,13 +276,14 @@ function PanelAnual({ division }: { division: Division }) {
           </div>
         </fieldset>
 
-        <label className="mt-4 block text-sm font-semibold sm:mt-6 text-marino-900">
+        <div className="mt-4 grid gap-3 sm:mt-6 sm:gap-5">
+        <label className="block text-sm font-semibold text-marino-900">
           Zona
-          <input value={zona} onChange={(e) => setZona(e.target.value)} placeholder="Ej. Cuernavaca, Jiutepec" className="mt-2 w-full rounded-lg border border-marino-950/15 bg-marfil px-4 py-3 font-normal outline-none focus:border-marino-900" />
+          <input value={zona} onChange={(e) => setZona(e.target.value)} placeholder="Ej. Cuernavaca, Jiutepec" className="mt-1.5 w-full rounded-lg border border-marino-950/15 bg-marfil px-3.5 py-2.5 sm:mt-2 sm:px-4 sm:py-3 font-normal outline-none focus:border-marino-900" />
         </label>
-        <label className="mt-4 block text-sm font-semibold sm:mt-5 text-marino-900">
+        <label className="block text-sm font-semibold text-marino-900">
           Presupuesto mensual
-          <select value={presupuesto} onChange={(e) => setPresupuesto(e.target.value)} className="mt-2 w-full rounded-lg border border-marino-950/15 bg-marfil px-4 py-3 font-normal outline-none focus:border-marino-900">
+          <select value={presupuesto} onChange={(e) => setPresupuesto(e.target.value)} className="mt-1.5 w-full rounded-lg border border-marino-950/15 bg-marfil px-3.5 py-2.5 sm:mt-2 sm:px-4 sm:py-3 font-normal outline-none focus:border-marino-900">
             <option value="">Prefiero comentarlo con el asesor</option>
             <option>hasta $10,000</option>
             <option>$10,000 a $25,000</option>
@@ -261,8 +291,9 @@ function PanelAnual({ division }: { division: Division }) {
             <option>más de $50,000</option>
           </select>
         </label>
+        </div>
 
-        <button type="submit" className="boton boton-principal mt-6 w-full sm:mt-8">
+        <button type="submit" className="boton boton-principal mt-5 w-full sm:mt-8">
           <WhatsAppIcon className="size-[18px]" /> Enviar mi búsqueda
         </button>
       </form>
